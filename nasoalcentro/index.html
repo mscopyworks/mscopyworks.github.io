@@ -73,9 +73,9 @@ svg{width:18px;height:18px;flex:none}
       <p class="errore" id="aErr" role="alert"></p>
       <button class="primario" id="aBtn" type="submit">Entra</button>
       <button class="link" type="button" id="vaiDimenticata">Password dimenticata?</button>
-      <p class="info-acc nascosto" id="dimenticata">Scrivi a MS Copyworks: ti mandiamo una password nuova.</p>
+      <p class="info-acc nascosto" id="dimenticata">Chiedi una password nuova a chi gestisce gli accessi dello studio, oppure a MS Copyworks.</p>
     </form>
-    <p class="info-acc">Email e password te le dà MS Copyworks.</p>
+    <p class="info-acc">Email e password te le dà lo studio o MS Copyworks.</p>
     <p class="firma">Strumento di MS Copyworks per lo studio del dott. Nicola Bianco</p>
   </div>
 </main>
@@ -90,7 +90,7 @@ svg{width:18px;height:18px;flex:none}
 <main id="vNoAccesso" class="vuoto-pag nascosto">
   <div>
     <div class="marchio">Naso al <b>Centro</b></div>
-    <p>Il tuo account non è abilitato. Scrivi a MS Copyworks.</p>
+    <p>Il tuo account non è abilitato. Chiedi a chi gestisce gli accessi dello studio.</p>
     <button class="secondario" id="esci2">Esci</button>
   </div>
 </main>
@@ -331,6 +331,7 @@ button.tile:hover{border-color:var(--acc2)}
 .scelta{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;cursor:pointer;font-size:15px}
 .scelta input{margin-top:4px;accent-color:var(--acc2);width:18px;height:18px;flex:none}
 .scelta small{display:block;color:var(--muted);font-size:13px}
+#nPubBox+#nGestBox{margin-top:8px}
 .scelta:has(input:checked){border-color:var(--acc2)}
 .persone{display:grid;gap:10px}
 .persona{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
@@ -350,7 +351,7 @@ button.tile:hover{border-color:var(--acc2)}
     <div class="titolo">
       <div>
         <h1>Chi può entrare</h1>
-        <p>Gli accessi li create solo voi: nessuno può registrarsi da solo.</p>
+        <p>Gli accessi si creano solo da qui: nessuno può registrarsi da solo.</p>
       </div>
     </div>
     <div class="acc-griglia">
@@ -362,11 +363,12 @@ button.tile:hover{border-color:var(--acc2)}
           <input class="campo" id="nNome" type="text" autocomplete="off" placeholder="Per esempio: Daniela" maxlength="60">
           <label class="etichetta" for="nEmail">Email</label>
           <input class="campo" id="nEmail" type="email" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="nome@esempio.it">
-          <div class="scelte" role="radiogroup" aria-label="Chi è">
+          <div class="scelte" id="nRuoli" role="radiogroup" aria-label="Chi è">
             <label class="scelta"><input type="radio" name="nRuolo" value="studio" checked><span>Persona dello studio<small>Vede i contatti</small></span></label>
             <label class="scelta"><input type="radio" name="nRuolo" value="agenzia"><span>MS Copyworks<small>Vede tutto e gestisce gli accessi</small></span></label>
           </div>
           <label class="scelta" id="nPubBox"><input type="checkbox" id="nPub"><span>Vede anche le pubblicità<small>Spesa, contatti e costo di ogni ad</small></span></label>
+          <label class="scelta" id="nGestBox"><input type="checkbox" id="nGest"><span>Può aggiungere persone<small>Crea e toglie gli accessi dello studio</small></span></label>
           <p class="errore" id="nErr" role="alert" style="margin-top:10px"></p>
           <button class="primario" id="nBtn" type="submit">Crea l'accesso</button>
         </form>
@@ -620,7 +622,7 @@ async function avvia(session) {
   if (avviato) return;
   avviato = true;
   const mia = String(session.user.email || '').toLowerCase();
-  const { data: acc, error } = await sb.from('accessi').select('email,nome,ruolo,vede_pubblicita');
+  const { data: acc, error } = await sb.from('accessi').select('email,nome,ruolo,vede_pubblicita,gestisce_accessi');
   if (error) { avviato = false; mostra('vNoAccesso'); return; }
   persone = {};
   for (const a of acc || []) persone[String(a.email).toLowerCase()] = a.nome;
@@ -631,7 +633,8 @@ async function avvia(session) {
   $('iniz').textContent = (io.nome || '?').trim().charAt(0).toUpperCase();
   permesse = ['contatti'];
   if (io.ruolo === 'agenzia' || io.vede_pubblicita) permesse.push('pubblicita');
-  if (io.ruolo === 'agenzia') permesse.push('accessi');
+  if (io.ruolo === 'agenzia' || io.gestisce_accessi) permesse.push('accessi');
+  $('nRuoli').classList.toggle('nascosto', io.ruolo !== 'agenzia');
   disegnaSchede();
   mostra('vApp');
   const salvata = leggi('nac_sezione', 'contatti');
@@ -677,7 +680,7 @@ function vaiA(k) {
 async function carica() {
   const { data, error } = await sb.from('contatti_vista').select('*').order('creato_il', { ascending: false }).limit(1000);
   if (error) { avviso('Non riesco a leggere i contatti. Riprovo tra poco.'); return; }
-  contatti = data || [];
+  contatti = (data || []).filter((c) => !c.prova || (io && io.ruolo === 'agenzia'));
   $('aggiornato').textContent = 'Aggiornato alle ' + fOra.format(new Date());
   disegna();
   if (aperto) disegnaScheda(false);
@@ -685,7 +688,7 @@ async function carica() {
 
 async function aggiornaUno(id, nuovo) {
   const { data } = await sb.from('contatti_vista').select('*').eq('id', id).maybeSingle();
-  if (!data) return;
+  if (!data || (data.prova && !(io && io.ruolo === 'agenzia'))) return;
   const i = contatti.findIndex((c) => c.id === id);
   if (i >= 0) contatti[i] = data; else contatti.unshift(data);
   disegna(nuovo ? id : null);
@@ -1082,7 +1085,7 @@ async function aggiornaAdesso(b) {
 }
 
 /* =====================================================
-   ACCESSI (solo MS Copyworks)
+   ACCESSI (MS Copyworks e chi lo studio sceglie)
    ===================================================== */
 let elencoAccessi = [];
 
@@ -1097,13 +1100,15 @@ function disegnaAccessi() {
   if (!elencoAccessi.length) { $('persone').innerHTML = '<div class="vuoto"><b>Nessuno</b>Aggiungi la prima persona.</div>'; return; }
   $('persone').innerHTML = elencoAccessi.map((p) => {
     const sonoIo = io && p.email.toLowerCase() === io.email;
+    const intesta = `<h3>${esc(p.nome)}${sonoIo ? ' (tu)' : ''}<span class="ruolo${p.ruolo === 'agenzia' ? '' : ' st'}">${p.ruolo === 'agenzia' ? 'MS Copyworks' : 'Studio'}</span></h3><p>${esc(p.email)}</p>`;
+    if (p.bloccato) return `<div class="persona">${intesta}<p>Segue le pubblicità e la pagina per lo studio. Questo accesso lo gestisce MS Copyworks.</p></div>`;
     const ultimo = p.ultimo_accesso ? 'Ultimo accesso ' + quando(p.ultimo_accesso) : (p.ha_account ? 'Non è ancora entrato' : 'Senza password: crea una nuova password');
     return `<div class="persona">
-      <h3>${esc(p.nome)}${sonoIo ? ' (tu)' : ''}<span class="ruolo${p.ruolo === 'agenzia' ? '' : ' st'}">${p.ruolo === 'agenzia' ? 'MS Copyworks' : 'Studio'}</span></h3>
-      <p>${esc(p.email)}</p><p>${esc(ultimo)}</p>
-      <div class="riga">
-        ${p.ruolo === 'agenzia' ? '' : `<label class="interr"><input type="checkbox" data-pub="${esc(p.email)}" ${p.vede_pubblicita ? 'checked' : ''}>Vede le pubblicità</label>`}
-      </div>
+      ${intesta}<p>${esc(ultimo)}</p>
+      ${p.ruolo === 'agenzia' ? '' : `<div class="riga">
+        <label class="interr"><input type="checkbox" data-pub="${esc(p.email)}" ${p.vede_pubblicita ? 'checked' : ''}>Vede le pubblicità</label>
+        <label class="interr"><input type="checkbox" data-gest="${esc(p.email)}" ${p.gestisce_accessi ? 'checked' : ''}${sonoIo && io.ruolo !== 'agenzia' ? ' disabled' : ''}>Può aggiungere persone</label>
+      </div>`}
       <div class="riga">
         <button class="piccolo" data-nuovapw="${esc(p.email)}">${ICO.chiave}Nuova password</button>
         ${sonoIo ? '' : `<button class="piccolo rosso" data-togli="${esc(p.email)}">Togli l'accesso</button>`}
@@ -1137,6 +1142,7 @@ function mostraCredenziali(titolo, j) {
 function aggiornaRuoloForm() {
   const ag = document.querySelector('input[name="nRuolo"]:checked').value === 'agenzia';
   $('nPubBox').classList.toggle('nascosto', ag);
+  $('nGestBox').classList.toggle('nascosto', ag);
 }
 for (const r of document.querySelectorAll('input[name="nRuolo"]')) r.addEventListener('change', aggiornaRuoloForm);
 
@@ -1148,7 +1154,7 @@ $('fNuovo').addEventListener('submit', async (e) => {
   if (!nome) { $('nErr').textContent = 'Scrivi il nome.'; return; }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $('nErr').textContent = 'Scrivi un\'email valida.'; return; }
   $('nBtn').disabled = true; $('nBtn').textContent = 'Creo l\'accesso…';
-  const j = await chiamaFunzione('gestisci-accessi', { azione: 'aggiungi', nome, email, ruolo, vede_pubblicita: $('nPub').checked });
+  const j = await chiamaFunzione('gestisci-accessi', { azione: 'aggiungi', nome, email, ruolo, vede_pubblicita: $('nPub').checked, gestisce_accessi: $('nGest').checked });
   $('nBtn').disabled = false; $('nBtn').textContent = 'Crea l\'accesso';
   if (!j.ok) { $('nErr').textContent = j.errore || 'Non è stato possibile creare l\'accesso.'; return; }
   $('fNuovo').reset(); aggiornaRuoloForm();
@@ -1195,6 +1201,16 @@ async function cambiaPubblicita(email, valore, box) {
   avviso(valore ? 'Ora vede anche le pubblicità' : 'Ora vede solo i contatti');
 }
 
+async function cambiaGestione(email, valore, box) {
+  box.disabled = true;
+  const j = await chiamaFunzione('gestisci-accessi', { azione: 'modifica', email, gestisce_accessi: valore });
+  box.disabled = false;
+  if (!j.ok) { box.checked = !valore; avviso(j.errore || 'Non salvato'); return; }
+  const p = elencoAccessi.find((x) => x.email === email);
+  if (p) p.gestisce_accessi = valore;
+  avviso(valore ? 'Ora può aggiungere persone' : 'Ora non può più aggiungere persone');
+}
+
 /* ---------- Eventi ---------- */
 document.addEventListener('click', (e) => {
   const sz = e.target.closest('[data-sez]');
@@ -1226,6 +1242,8 @@ document.addEventListener('click', (e) => {
 document.addEventListener('change', (e) => {
   const pb = e.target.closest('[data-pub]');
   if (pb) cambiaPubblicita(pb.dataset.pub, pb.checked, pb);
+  const ge = e.target.closest('[data-gest]');
+  if (ge) cambiaGestione(ge.dataset.gest, ge.checked, ge);
 });
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('card')) apri(e.target.dataset.id);
