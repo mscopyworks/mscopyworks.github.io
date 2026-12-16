@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Naso al Centro · Contatti e pubblicità</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#020D1B">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Contatti">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#020D1B;--pan:#061A35;--card:#082241;--card2:#0B2B52;--line:#143A6B;
+  --ink:#EAF2FF;--muted:#8FA6C6;--soft:#C7D6EC;--acc:#1167B1;--acc2:#4FA3F7;
+  --da:#4FA3F7;--nr:#F2B441;--ch:#2CC7B4;--vf:#3DD68C;--ni:#8C9BB0;--err:#FFB4A8;
+  --nav:64px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:radial-gradient(1100px 540px at 50% -14%,rgba(17,103,177,.42),transparent 62%) fixed,var(--bg);min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+svg{width:18px;height:18px;flex:none}
+.nascosto{display:none!important}
+.marchio{letter-spacing:.3em;font-weight:700;font-size:13px;text-transform:uppercase;white-space:nowrap}
+.marchio b{color:var(--acc2);font-weight:700}
+.firma{color:#5F7697;font-size:12px;text-align:center;margin-top:22px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ ACCESSO ============ -->
+<style>
+.accesso{min-height:100vh;display:grid;place-items:center;padding:24px 16px calc(24px + env(safe-area-inset-bottom))}
+.scheda-acc{width:100%;max-width:400px;background:linear-gradient(180deg,rgba(11,43,82,.85),rgba(6,26,53,.92));border:1px solid var(--line);border-radius:18px;padding:30px 26px;box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 120px rgba(17,103,177,.22)}
+.scheda-acc .marchio{text-align:center;font-size:15px}
+.scheda-acc .sotto{text-align:center;color:var(--muted);font-size:14px;margin:8px 0 22px}
+.etichetta{display:block;font-size:13px;color:var(--muted);margin:0 0 6px}
+.campo{display:block;width:100%;height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:#041227;font-size:16px;color:var(--ink);margin-bottom:14px}
+.campo:focus{border-color:var(--acc2);outline:none;box-shadow:0 0 0 3px rgba(79,163,247,.18)}
+.pw{position:relative;margin-bottom:14px}
+.pw .campo{margin-bottom:0;padding-right:58px}
+.occhio{position:absolute;top:4px;right:4px;width:48px;height:40px;display:flex;align-items:center;justify-content:center;color:var(--soft);background:rgba(143,166,198,.14);border-radius:9px}
+.occhio svg{width:22px;height:22px;display:block}
+.occhio:hover{color:#fff;background:rgba(143,166,198,.24)}
+.primario{width:100%;height:50px;border-radius:12px;background:var(--acc2);color:#02142B;font-weight:700;margin-top:6px;transition:filter .15s}
+.primario:hover{filter:brightness(1.08)}
+.primario:disabled{opacity:.6;cursor:wait}
+.link{display:block;margin:14px auto 0;color:var(--acc2);font-size:14px;font-weight:500;padding:6px}
+.errore{color:var(--err);font-size:14px;margin:0 0 10px;min-height:1px}
+.info-acc{color:var(--muted);font-size:13px;text-align:center;margin-top:12px}
+</style>
+<main id="vAccesso" class="accesso nascosto">
+  <div class="scheda-acc">
+    <div class="marchio">Naso al <b>Centro</b></div>
+    <p class="sotto">Contatti e pubblicità dello studio</p>
+    <form id="fAccedi" novalidate>
+      <label class="etichetta" for="aEmail">Email</label>
+      <input class="campo" id="aEmail" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required>
+      <label class="etichetta" for="aPw">Password</label>
+      <div class="pw"><input class="campo" id="aPw" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" required><button type="button" class="occhio" data-pw="aPw" aria-label="Mostra la password" aria-pressed="false"></button></div>
+      <p class="errore" id="aErr" role="alert"></p>
+      <button class="primario" id="aBtn" type="submit">Entra</button>
+      <button class="link" type="button" id="vaiDimenticata">Password dimenticata?</button>
+      <p class="info-acc nascosto" id="dimenticata">Scrivi a MS Copyworks: ti mandiamo una password nuova.</p>
+    </form>
+    <p class="info-acc">Email e password te le dà MS Copyworks.</p>
+    <p class="firma">Strumento di MS Copyworks per lo studio del dott. Nicola Bianco</p>
+  </div>
+</main>
+
+<style>
+.vuoto-pag{min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px}
+.vuoto-pag p{color:var(--muted);margin:10px 0 20px;max-width:340px}
+.secondario{height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.secondario:hover{border-color:var(--acc2)}
+.secondario:disabled{opacity:.55;cursor:default}
+</style>
+<main id="vNoAccesso" class="vuoto-pag nascosto">
+  <div>
+    <div class="marchio">Naso al <b>Centro</b></div>
+    <p>Il tuo account non è abilitato. Scrivi a MS Copyworks.</p>
+    <button class="secondario" id="esci2">Esci</button>
+  </div>
+</main>
+
+<!-- ============ APP ============ -->
+<style>
+.testa{position:sticky;top:0;z-index:20;background:rgba(2,13,27,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(20,58,107,.6);padding-top:env(safe-area-inset-top)}
+.testa-in{max-width:1240px;margin:0 auto;height:64px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.testa .marchio{font-size:12px;letter-spacing:.26em}
+.schede{display:flex;gap:6px;background:rgba(6,26,53,.8);border:1px solid var(--line);border-radius:14px;padding:4px}
+.schede button{height:38px;padding:0 16px;border-radius:10px;font-size:14px;font-weight:600;color:var(--muted);display:inline-flex;align-items:center;gap:8px}
+.schede button:hover{color:var(--ink)}
+.schede button.on{background:var(--card2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--acc2)}
+.schede-basso{display:none}
+.io{height:40px;padding:0 6px 0 12px;border-radius:12px;border:1px solid var(--line);display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--soft)}
+.io:hover{border-color:var(--acc2)}
+.io .iniz{width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+.io .nome-io{max-width:22vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:760px){
+  .testa-in{height:56px}
+  .schede{display:none!important}
+  .schede-basso{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;border-top:1px solid var(--line);background:#041227;padding:6px 8px calc(6px + env(safe-area-inset-bottom));gap:4px}
+  .schede-basso.nascosto{display:none!important}
+  .schede-basso button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;height:52px;gap:3px;font-size:12px;font-weight:600;color:var(--muted);border-radius:12px}
+  .schede-basso button svg{width:22px;height:22px}
+  .schede-basso button.on{background:rgba(79,163,247,.14);color:var(--acc2)}
+  body.con-schede .pagina{padding-bottom:calc(var(--nav) + 40px + env(safe-area-inset-bottom))}
+  .io .nome-io{display:none}
+  .io{padding:0 6px}
+}
+.pagina{max-width:1240px;margin:0 auto;padding:18px 16px calc(40px + env(safe-area-inset-bottom))}
+.titolo{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:6px 0 16px;flex-wrap:wrap}
+.titolo h1{font-size:28px;line-height:1.1;font-weight:700;letter-spacing:-.01em}
+.titolo p{color:var(--muted);font-size:14px;margin-top:4px}
+.aggiornato{color:var(--muted);font-size:12px;white-space:nowrap}
+.riass{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.tile{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-align:left;transition:border-color .15s,background .15s}
+button.tile:hover{border-color:var(--acc2)}
+.tile b{display:block;font-size:30px;line-height:1.1;font-weight:700}
+.tile span{color:var(--muted);font-size:13px}
+.tile small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.tile.on{background:var(--card2);border-color:var(--acc2)}
+.tile.forte b{color:var(--acc2)}
+@media(max-width:700px){.riass{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tile{padding:10px 12px}.tile b{font-size:22px}.titolo h1{font-size:24px}}
+@media(max-width:560px){.testa .marchio{letter-spacing:.18em;font-size:11px}}
+.barra{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.filtri{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1 1 420px;padding-bottom:2px}
+.filtri::-webkit-scrollbar{display:none}
+.chip{flex:none;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--pan);font-size:14px;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+.chip em{font-style:normal;font-size:12px;background:rgba(143,166,198,.15);border-radius:999px;padding:1px 7px}
+.chip.on{background:var(--acc2);border-color:var(--acc2);color:#02142B;font-weight:600}
+.chip.on em{background:rgba(2,20,43,.18)}
+.cerca{position:relative;flex:1 1 260px;max-width:380px}
+.cerca svg{position:absolute;left:12px;top:13px;color:var(--muted)}
+.cerca input{width:100%;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--pan);padding:0 12px 0 38px;font-size:16px}
+.cerca input:focus{outline:none;border-color:var(--acc2)}
+</style>
+<div id="vApp" class="nascosto">
+  <header class="testa">
+    <div class="testa-in">
+      <div class="marchio">Naso al <b>Centro</b></div>
+      <nav class="schede nascosto" id="schede" aria-label="Sezioni"></nav>
+      <button class="io" id="bIo" aria-label="Il tuo account"><span class="nome-io" id="chiSono"></span><span class="iniz" id="iniz"></span></button>
+    </div>
+  </header>
+
+  <main class="pagina">
+
+  <!-- ----- Contatti ----- -->
+  <section id="sezContatti">
+    <div class="titolo">
+      <div>
+        <h1>Contatti dalle pubblicità</h1>
+        <p>Studio del dott. Nicola Bianco</p>
+      </div>
+      <div class="aggiornato" id="aggiornato"></div>
+    </div>
+
+    <div class="riass" id="riass"></div>
+
+    <div class="barra">
+      <div class="filtri" id="filtri" role="tablist"></div>
+      <label class="cerca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="cerca" type="search" placeholder="Cerca nome, telefono o città" aria-label="Cerca"></label>
+    </div>
+
+<style>
+.griglia{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
+@media(min-width:960px){.griglia{grid-template-columns:minmax(0,1fr) minmax(0,430px)}}
+.lista{display:grid;gap:10px}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:14px 16px;cursor:pointer;transition:border-color .15s,background .15s;position:relative}
+.card:hover{border-color:#2A5A96}
+.card.sel{border-color:var(--acc2);background:var(--card)}
+.card.nuovo{animation:lampo 2.4s ease}
+@keyframes lampo{0%,40%{box-shadow:0 0 0 3px rgba(79,163,247,.55)}100%{box-shadow:0 0 0 0 rgba(79,163,247,0)}}
+.c1{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.c1 h3{font-size:17px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.pill{flex:none;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);white-space:nowrap}
+.meta{color:var(--muted);font-size:14px;margin-top:2px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{font-size:12px;color:var(--soft);background:rgba(143,166,198,.12);border-radius:8px;padding:3px 8px}
+.tag.prova{color:#FFD58A;background:rgba(242,180,65,.14)}
+.ad{color:#6F89AD;font-size:13px;margin-top:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.azioni{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.az{height:40px;padding:0 14px;border-radius:11px;display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--card)}
+.az:hover{border-color:var(--acc2)}
+.az.chiama{background:var(--acc2);border-color:var(--acc2);color:#02142B}
+.vuoto{border:1px dashed var(--line);border-radius:16px;padding:34px 20px;text-align:center;color:var(--muted)}
+.vuoto b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+</style>
+    <div class="griglia">
+      <div class="lista" id="lista" aria-live="polite"></div>
+
+<style>
+.dettaglio{background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:18px}
+@media(min-width:960px){.dettaglio{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto}.indietro{display:none!important}}
+@media(max-width:959px){
+  .dettaglio{position:fixed;inset:0;z-index:40;border:0;border-radius:0;overflow:auto;background:var(--bg);padding:calc(env(safe-area-inset-top) + 10px) 16px calc(env(safe-area-inset-bottom) + 30px);transform:translateY(102%);transition:transform .25s ease;visibility:hidden}
+  body.aperta .dettaglio{transform:none;visibility:visible}
+  body.aperta{overflow:hidden}
+}
+.indietro{height:42px;padding:0 6px;display:inline-flex;align-items:center;gap:6px;color:var(--acc2);font-weight:600;font-size:15px;margin-bottom:8px}
+.d-vuoto{color:var(--muted);text-align:center;padding:40px 10px}
+.d-nome{font-size:24px;line-height:1.2;font-weight:700;overflow-wrap:anywhere;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.d-meta{color:var(--muted);font-size:14px;margin-top:4px}
+.d-tel{font-size:22px;font-weight:600;letter-spacing:.01em;margin:16px 0 4px}
+.d-sez{margin-top:20px}
+.d-sez h4{font-size:13px;color:var(--muted);font-weight:600;margin-bottom:8px}
+.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.info div{background:var(--card);border-radius:12px;padding:10px 12px}
+.info dt{font-size:12px;color:var(--muted)}
+.info dd{font-size:15px;font-weight:500;overflow-wrap:anywhere}
+.stati{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stato{min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px;padding:0 12px;text-align:left}
+.stato i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.stato:hover{border-color:var(--c)}
+.stato.on{background:color-mix(in srgb,var(--c) 20%,var(--card));border-color:var(--c)}
+.stato:last-child:nth-child(odd){grid-column:1/-1}
+.nota{width:100%;min-height:92px;border-radius:12px;border:1px solid var(--line);background:#041227;padding:10px 12px;font-size:16px;resize:vertical}
+.nota:focus{outline:none;border-color:var(--acc2)}
+.riga-nota{display:flex;align-items:center;gap:10px;margin-top:8px}
+.ok{color:var(--vf);font-size:13px}
+.storico{list-style:none;display:grid;gap:8px}
+.storico li{font-size:14px;border-left:2px solid var(--line);padding:2px 0 2px 12px}
+.storico small{display:block;color:var(--muted);font-size:12px}
+</style>
+      <aside class="dettaglio" id="dettaglio" aria-label="Scheda del contatto"></aside>
+    </div>
+  </section>
+
+  <!-- ----- Pubblicità ----- -->
+<style>
+.r-avviso{border:1px solid rgba(242,180,65,.45);background:rgba(242,180,65,.08);color:#FFD58A;border-radius:14px;padding:12px 14px;font-size:14px;margin-bottom:14px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.r-avviso.ok{border-color:var(--line);background:var(--pan);color:var(--muted)}
+.r-chiave{flex-basis:100%;margin:2px 0 0}
+.r-chiave label{display:block;font-size:13px;margin-bottom:6px}
+.r-chiave-riga{display:flex;gap:8px}
+.r-chiave-riga .campo{margin:0;height:40px;font-size:16px;flex:1;min-width:0}
+.r-chiave-riga .piccolo{height:40px;flex:none}
+.r-fasi{margin-bottom:14px}
+.budget{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:22px}
+.budget-t{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--soft);flex-wrap:wrap}
+.budget-t b{color:var(--ink)}
+.binario{height:10px;border-radius:999px;background:#041227;border:1px solid var(--line);margin-top:10px;overflow:hidden}
+.binario i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:999px}
+.sez-t{font-size:19px;font-weight:700;margin:26px 0 4px}
+.sez-s{color:var(--muted);font-size:14px;margin-bottom:12px}
+.classifica{list-style:none;background:var(--pan);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.classifica li+li{border-top:1px solid rgba(20,58,107,.55)}
+.classifica a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;color:var(--ink)}
+.classifica a:hover{background:rgba(79,163,247,.06)}
+.cl-nome{font-size:15px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.cl-nome small{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:2px}
+.cl-cpc{text-align:right;white-space:nowrap}
+.cl-cpc b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+.cl-cpc small{color:var(--muted);font-size:12px}
+.pos{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--card2);color:var(--soft);font-size:12px;font-weight:700;flex:none}
+.pos.p1{background:var(--acc2);color:#02142B}
+.r-testa h3 .pos{margin-right:8px;vertical-align:2px}
+.r-ads{display:grid;gap:14px;margin-top:14px}
+.r-card{background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:16px;scroll-margin-top:90px}
+.r-testa{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.r-testa h3{font-size:18px;line-height:1.25;font-weight:700;overflow-wrap:anywhere}
+.r-testa p{color:var(--muted);font-size:13px;margin-top:2px}
+.r-corpo{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;margin-top:14px;align-items:start}
+.r-mini{display:none;width:54px;aspect-ratio:9/16;border-radius:9px;background:var(--card) center/cover no-repeat;border:1px solid var(--line);flex:none;place-items:center;color:var(--muted)}
+.r-mini svg{width:18px;height:18px}
+.r-img{width:110px;aspect-ratio:9/16;border-radius:12px;background:var(--card) center/cover no-repeat;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted)}
+.r-img svg{width:26px;height:26px}
+.r-img a{font-size:12px}
+.r-guarda{display:block;font-size:13px;color:var(--acc2);margin-top:6px}
+.r-met{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.r-met div{background:var(--card);border-radius:12px;padding:9px 11px}
+.r-met dt{font-size:12px;color:var(--muted);line-height:1.3}
+.r-met dd{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px}
+.r-met div.forte{background:color-mix(in srgb,var(--acc2) 16%,var(--card));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc2) 45%,transparent)}
+@media(max-width:860px){.r-met{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.r-corpo{grid-template-columns:minmax(0,1fr);gap:0}.r-corpo>.r-lato{display:none}.r-mini{display:grid}.r-testa{justify-content:flex-start}.r-met dd{font-size:16px}}
+.r-curva{margin-top:16px}
+.r-curva h4{font-size:13px;color:var(--muted);font-weight:600;margin-bottom:6px}
+.r-curva svg{width:100%;height:auto;display:block}
+.r-curva details{margin-top:6px;font-size:13px;color:var(--muted)}
+.r-curva summary{cursor:pointer}
+.r-curva table{margin-top:6px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.r-curva td{padding:2px 10px 2px 0}
+.giorni{background:var(--pan);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.giorni table{width:100%;border-collapse:collapse;font-size:14px}
+.giorni th{font-size:12px;color:var(--muted);font-weight:600;text-align:right;padding:10px 12px;border-bottom:1px solid var(--line)}
+.giorni td{padding:10px 12px;border-bottom:1px solid rgba(20,58,107,.5);text-align:right;font-variant-numeric:tabular-nums}
+.giorni th:first-child,.giorni td:first-child{text-align:left}
+.giorni tr:last-child td{border-bottom:0}
+.nota-r{color:var(--muted);font-size:13px;margin-top:8px}
+.glossario{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:6px 16px;margin-top:22px}
+.glossario summary{cursor:pointer;font-weight:600;padding:10px 0}
+.glossario dl{display:grid;gap:10px;padding:0 0 14px}
+.glossario dt{font-weight:600;font-size:14px}
+.glossario dd{color:var(--soft);font-size:14px}
+</style>
+  <section id="sezPubblicita" class="nascosto">
+    <div class="titolo">
+      <div>
+        <h1>Come vanno le pubblicità</h1>
+        <p>Numeri di Meta, si aggiornano da soli ogni ora</p>
+      </div>
+      <div class="aggiornato" id="rAgg"></div>
+    </div>
+    <div id="rAgenzia"></div>
+    <div id="rCorpo"></div>
+  </section>
+
+  <!-- ----- Accessi (solo MS Copyworks) ----- -->
+<style>
+.acc-griglia{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
+@media(min-width:960px){.acc-griglia{grid-template-columns:minmax(0,400px) minmax(0,1fr)}}
+.pannello{background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:18px}
+.pannello h2{font-size:18px;font-weight:700;margin-bottom:4px}
+.pannello .sez-s{margin-bottom:14px}
+.scelte{display:grid;gap:8px;margin-bottom:14px}
+.scelta{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;cursor:pointer;font-size:15px}
+.scelta input{margin-top:4px;accent-color:var(--acc2);width:18px;height:18px;flex:none}
+.scelta small{display:block;color:var(--muted);font-size:13px}
+.scelta:has(input:checked){border-color:var(--acc2)}
+.persone{display:grid;gap:10px}
+.persona{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.persona h3{font-size:16px;font-weight:700;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.persona p{color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+.persona .riga{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.ruolo{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:rgba(79,163,247,.14);color:var(--acc2)}
+.ruolo.st{background:rgba(44,199,180,.14);color:var(--ch)}
+.piccolo{height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--pan);font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.piccolo:hover{border-color:var(--acc2)}
+.piccolo.rosso{color:var(--err)}
+.piccolo.rosso:hover{border-color:var(--err)}
+.interr{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--soft);cursor:pointer}
+.interr input{width:18px;height:18px;accent-color:var(--acc2)}
+</style>
+  <section id="sezAccessi" class="nascosto">
+    <div class="titolo">
+      <div>
+        <h1>Chi può entrare</h1>
+        <p>Gli accessi li create solo voi: nessuno può registrarsi da solo.</p>
+      </div>
+    </div>
+    <div class="acc-griglia">
+      <div class="pannello">
+        <h2>Aggiungi una persona</h2>
+        <p class="sez-s">Creo l'accesso e ti mostro la password da mandarle.</p>
+        <form id="fNuovo" novalidate>
+          <label class="etichetta" for="nNome">Nome</label>
+          <input class="campo" id="nNome" type="text" autocomplete="off" placeholder="Per esempio: Daniela" maxlength="60">
+          <label class="etichetta" for="nEmail">Email</label>
+          <input class="campo" id="nEmail" type="email" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="nome@esempio.it">
+          <div class="scelte" role="radiogroup" aria-label="Chi è">
+            <label class="scelta"><input type="radio" name="nRuolo" value="studio" checked><span>Persona dello studio<small>Vede i contatti</small></span></label>
+            <label class="scelta"><input type="radio" name="nRuolo" value="agenzia"><span>MS Copyworks<small>Vede tutto e gestisce gli accessi</small></span></label>
+          </div>
+          <label class="scelta" id="nPubBox"><input type="checkbox" id="nPub"><span>Vede anche le pubblicità<small>Spesa, contatti e costo di ogni ad</small></span></label>
+          <p class="errore" id="nErr" role="alert" style="margin-top:10px"></p>
+          <button class="primario" id="nBtn" type="submit">Crea l'accesso</button>
+        </form>
+      </div>
+      <div class="pannello">
+        <h2>Persone con l'accesso</h2>
+        <p class="sez-s">Se qualcuno lascia lo studio, togli l'accesso: smette subito di vedere i dati.</p>
+        <div class="persone" id="persone"><div class="d-vuoto">Caricamento…</div></div>
+      </div>
+    </div>
+  </section>
+
+  <p class="firma" style="margin-top:28px">Strumento di MS Copyworks per lo studio del dott. Nicola Bianco</p>
+  </main>
+  <nav class="schede-basso nascosto" id="schedeBasso" aria-label="Sezioni"></nav>
+</div>
+
+<!-- ============ FINESTRE ============ -->
+<style>
+.velo{position:fixed;inset:0;z-index:70;background:rgba(1,7,15,.72);display:grid;place-items:center;padding:16px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.modale{width:100%;max-width:440px;max-height:calc(100vh - 32px);overflow:auto;background:linear-gradient(180deg,var(--card2),var(--pan));border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.modale h2{font-size:20px;font-weight:700;margin-bottom:6px}
+.modale p{color:var(--soft);font-size:15px}
+.modale .bottoni{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.modale .bottoni>*{flex:1 1 140px}
+.modale .colonna{display:grid;gap:10px;margin-top:18px}
+.modale .colonna .secondario{height:48px;width:100%}
+.credenziali{background:#041227;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:14px;display:grid;gap:8px}
+.credenziali div{display:grid;gap:1px}
+.credenziali dt{font-size:12px;color:var(--muted)}
+.credenziali dd{font-size:15px;overflow-wrap:anywhere}
+.credenziali .pwd{font:600 22px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.04em;color:#fff}
+.attenzione{color:#FFD58A!important;font-size:13px!important;margin-top:10px}
+body.modale-aperta{overflow:hidden}
+.avviso{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,24px);opacity:0;pointer-events:none;background:var(--card2);border:1px solid var(--acc2);color:var(--ink);padding:12px 16px;border-radius:14px;font-size:14px;font-weight:500;z-index:80;max-width:calc(100% - 32px);box-shadow:0 14px 40px rgba(0,0,0,.45);transition:transform .25s ease,opacity .25s ease}
+.avviso.su{transform:translate(-50%,0);opacity:1}
+@media(max-width:760px){body.con-schede .avviso{bottom:calc(var(--nav) + 14px + env(safe-area-inset-bottom))}}
+.caricamento{min-height:100vh;display:grid;place-items:center;color:var(--muted)}
+</style>
+<div class="velo nascosto" id="velo"><div class="modale" id="modale" role="dialog" aria-modal="true"></div></div>
+<div class="caricamento" id="vCarica">Caricamento…</div>
+<div class="avviso" id="avviso" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+{
+const URL_DB = 'https://dothhxcgyqafcasggrod.supabase.co';
+const CHIAVE = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRvdGhoeGNneXFhZmNhc2dncm9kIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0NDU5ODQsImV4cCI6MjExMzAyMTk4NH0.RT1rsnoPsUfoWQzaShHwBBZS5KVF0VRb3cR7gHgX3G4';
+const URL_SITO = 'https://mscopyworks.github.io/nasoalcentro';
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+const ICO = {
+  occhio: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  occhioNo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.9 17.9A10 10 0 0 1 12 19c-6.4 0-10-7-10-7a18.4 18.4 0 0 1 5.1-5.9"/><path d="M9.9 4.2A9 9 0 0 1 12 4c6.4 0 10 7 10 7a18.5 18.5 0 0 1-2.2 3.2"/><path d="M14.1 14.1a3 3 0 1 1-4.2-4.2"/><path d="M2 2l20 20"/></svg>',
+  tel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
+  chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.4L3 21l2.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg>',
+  copia: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+  indietro: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
+  persone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg>',
+  grafico: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/></svg>',
+  chiave: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3L21 2"/><path d="M16 7l3 3"/><path d="M19 4l2 2"/></svg>',
+  play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
+};
+
+const STATI = [
+  { k: 'da_chiamare', t: 'Da chiamare', c: 'var(--da)' },
+  { k: 'chiamato', t: 'Chiamato', c: 'var(--ch)' },
+  { k: 'non_risponde', t: 'Non risponde', c: 'var(--nr)' },
+  { k: 'visita_fissata', t: 'Visita fissata', c: 'var(--vf)' },
+  { k: 'non_interessato', t: 'Non interessato', c: 'var(--ni)' },
+];
+const statoDi = (k) => STATI.find((s) => s.k === k) || STATI[0];
+
+const tz = 'Europe/Rome';
+const fOra = new Intl.DateTimeFormat('it-IT', { timeZone: tz, hour: '2-digit', minute: '2-digit' });
+const fGiorno = new Intl.DateTimeFormat('it-IT', { timeZone: tz, weekday: 'long', day: 'numeric', month: 'long' });
+const fBreve = new Intl.DateTimeFormat('it-IT', { timeZone: tz, day: 'numeric', month: 'short' });
+const fChiave = new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' });
+const giorno = (d) => fChiave.format(d);
+const oggi = (iso) => !!iso && giorno(new Date(iso)) === giorno(new Date());
+
+function quando(iso) {
+  if (!iso) return '';
+  const d = new Date(iso), ora = new Date(), min = (ora - d) / 60000;
+  if (min < 1) return 'adesso';
+  if (min < 60) return Math.floor(min) + ' min fa';
+  if (giorno(d) === giorno(ora)) return 'oggi alle ' + fOra.format(d);
+  if (giorno(d) === giorno(new Date(ora - 864e5))) return 'ieri alle ' + fOra.format(d);
+  return fBreve.format(d) + ' alle ' + fOra.format(d);
+}
+const quandoEsteso = (iso) => iso ? fGiorno.format(new Date(iso)) + ' alle ' + fOra.format(new Date(iso)) : '';
+
+function numero(t) {
+  let d = String(t || '').replace(/[^\d+]/g, '');
+  if (d.startsWith('+')) d = d.slice(1);
+  else if (d.startsWith('00')) d = d.slice(2);
+  else if (/^3\d{8,9}$/.test(d)) d = '39' + d;
+  return d;
+}
+const piattaforma = (p) => ({ instagram: 'Instagram', facebook: 'Facebook', messenger: 'Messenger' }[String(p || '').toLowerCase()] || '');
+
+const FILTRI = [
+  { k: 'dachiamare', t: 'Da chiamare', f: (c) => c.stato === 'da_chiamare' || c.stato === 'non_risponde' },
+  { k: 'oggi', t: 'Arrivati oggi', f: (c) => oggi(c.creato_il) },
+  { k: 'visite', t: 'Visite fissate', f: (c) => c.stato === 'visita_fissata' },
+  { k: 'chiamati', t: 'Chiamati', f: (c) => c.stato === 'chiamato' },
+  { k: 'chiusi', t: 'Non interessati', f: (c) => c.stato === 'non_interessato' },
+  { k: 'tutti', t: 'Tutti', f: () => true },
+];
+
+const SEZIONI = [
+  { k: 'contatti', t: 'Contatti', ico: 'persone', el: 'sezContatti' },
+  { k: 'pubblicita', t: 'Pubblicità', ico: 'grafico', el: 'sezPubblicita' },
+  { k: 'accessi', t: 'Accessi', ico: 'chiave', el: 'sezAccessi' },
+];
+
+let sb = null, io = null, persone = {}, contatti = [], filtro = 'dachiamare', testoCerca = '', aperto = null, storico = [], canale = null, avviato = false, timer = null;
+let sezione = 'contatti', permesse = ['contatti'];
+const leggi = (k, d) => { try { return localStorage.getItem(k) || d; } catch (e) { return d; } };
+const scrivi = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { } };
+filtro = leggi('nac_filtro', filtro);
+
+function mostra(id) {
+  for (const v of ['vCarica', 'vAccesso', 'vNoAccesso', 'vApp']) $(v).classList.toggle('nascosto', v !== id);
+}
+
+let tAvviso = null;
+function avviso(testo) {
+  const a = $('avviso');
+  a.textContent = testo;
+  a.classList.add('su');
+  clearTimeout(tAvviso);
+  tAvviso = setTimeout(() => a.classList.remove('su'), 4200);
+}
+
+async function copia(testo, ok) {
+  try { await navigator.clipboard.writeText(testo); avviso(ok || 'Copiato'); }
+  catch (e) { avviso('Copia non riuscita: tieni premuto sul testo per copiarlo'); }
+}
+
+/* ---------- Occhio della password (anche nelle finestre) ---------- */
+function preparaOcchi(radice) {
+  for (const b of (radice || document).querySelectorAll('.occhio')) {
+    if (b.dataset.pronto) continue;
+    b.dataset.pronto = '1';
+    b.innerHTML = ICO.occhio;
+    b.addEventListener('click', () => {
+      const i = $(b.dataset.pw);
+      const vedi = i.type === 'password';
+      i.type = vedi ? 'text' : 'password';
+      b.innerHTML = vedi ? ICO.occhioNo : ICO.occhio;
+      b.setAttribute('aria-pressed', String(vedi));
+      b.setAttribute('aria-label', vedi ? 'Nascondi la password' : 'Mostra la password');
+    });
+  }
+}
+preparaOcchi();
+
+/* ---------- Finestre ---------- */
+function apriModale(html, pronto) {
+  $('modale').innerHTML = html;
+  $('velo').classList.remove('nascosto');
+  document.body.classList.add('modale-aperta');
+  preparaOcchi($('modale'));
+  if (pronto) pronto($('modale'));
+}
+function chiudiModale() {
+  $('velo').classList.add('nascosto');
+  $('modale').innerHTML = '';
+  document.body.classList.remove('modale-aperta');
+}
+$('velo').addEventListener('click', (e) => { if (e.target.id === 'velo') chiudiModale(); });
+
+/* ---------- Accesso ---------- */
+$('vaiDimenticata').addEventListener('click', () => $('dimenticata').classList.toggle('nascosto'));
+
+$('fAccedi').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const email = $('aEmail').value.trim().toLowerCase(), password = $('aPw').value.trim();
+  $('aErr').textContent = '';
+  if (!email || !password) { $('aErr').textContent = 'Scrivi email e password.'; return; }
+  $('aBtn').disabled = true; $('aBtn').textContent = 'Entro…';
+  const { error } = await sb.auth.signInWithPassword({ email, password });
+  $('aBtn').disabled = false; $('aBtn').textContent = 'Entra';
+  if (error) $('aErr').textContent = /invalid/i.test(error.message) ? 'Email o password non corretti.' : 'Accesso non riuscito. Riprova tra poco.';
+});
+
+async function esci() {
+  chiudiModale();
+  try { if (canale) await sb.removeChannel(canale); } catch (e) { }
+  canale = null; avviato = false; io = null; contatti = []; aperto = null; rep.caricato = false;
+  clearInterval(timer); clearInterval(rep.timer);
+  await sb.auth.signOut();
+}
+$('esci2').addEventListener('click', esci);
+
+/* ---------- Account ---------- */
+$('bIo').addEventListener('click', () => {
+  if (!io) return;
+  apriModale(`
+    <h2>${esc(io.nome)}</h2>
+    <p>${esc(io.email)}</p>
+    <div class="colonna">
+      <button class="secondario" id="mCambia">${ICO.chiave}Cambia password</button>
+      <button class="secondario" id="mEsci">Esci</button>
+      <button class="link" id="mChiudi" style="margin-top:2px">Chiudi</button>
+    </div>`, (m) => {
+    m.querySelector('#mCambia').onclick = finestraPassword;
+    m.querySelector('#mEsci').onclick = esci;
+    m.querySelector('#mChiudi').onclick = chiudiModale;
+  });
+});
+
+function finestraPassword() {
+  apriModale(`
+    <h2>Cambia password</h2>
+    <p>Almeno 8 caratteri.</p>
+    <form id="fPw" novalidate style="margin-top:14px">
+      <label class="etichetta" for="cPw">Nuova password</label>
+      <div class="pw"><input class="campo" id="cPw" type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false"><button type="button" class="occhio" data-pw="cPw" aria-label="Mostra la password" aria-pressed="false"></button></div>
+      <label class="etichetta" for="cPw2">Ripeti la password</label>
+      <input class="campo" id="cPw2" type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false">
+      <p class="errore" id="cErr" role="alert"></p>
+      <div class="bottoni" style="margin-top:4px">
+        <button type="button" class="secondario" id="cAnnulla">Annulla</button>
+        <button type="submit" class="primario" id="cBtn" style="margin-top:0">Salva</button>
+      </div>
+    </form>`, (m) => {
+    m.querySelector('#cAnnulla').onclick = chiudiModale;
+    m.querySelector('#cPw').focus();
+    m.querySelector('#fPw').onsubmit = async (e) => {
+      e.preventDefault();
+      const p1 = $('cPw').value, p2 = $('cPw2').value;
+      $('cErr').textContent = '';
+      if (p1.length < 8) { $('cErr').textContent = 'La password deve avere almeno 8 caratteri.'; return; }
+      if (p1 !== p2) { $('cErr').textContent = 'Le due password non sono uguali.'; return; }
+      $('cBtn').disabled = true;
+      const { error } = await sb.auth.updateUser({ password: p1 });
+      $('cBtn').disabled = false;
+      if (error) { $('cErr').textContent = /different|same/i.test(error.message) ? 'È uguale a quella di adesso: scegline un\'altra.' : 'Non riesco a cambiarla. Riprova tra poco.'; return; }
+      chiudiModale();
+      avviso('Password cambiata');
+    };
+  });
+}
+
+/* ---------- Avvio ---------- */
+async function avvia(session) {
+  if (avviato) return;
+  avviato = true;
+  const mia = String(session.user.email || '').toLowerCase();
+  const { data: acc, error } = await sb.from('accessi').select('email,nome,ruolo,vede_pubblicita');
+  if (error) { avviato = false; mostra('vNoAccesso'); return; }
+  persone = {};
+  for (const a of acc || []) persone[String(a.email).toLowerCase()] = a.nome;
+  io = (acc || []).find((a) => String(a.email).toLowerCase() === mia);
+  if (!io) { mostra('vNoAccesso'); return; }
+  io.email = mia;
+  $('chiSono').textContent = io.nome;
+  $('iniz').textContent = (io.nome || '?').trim().charAt(0).toUpperCase();
+  permesse = ['contatti'];
+  if (io.ruolo === 'agenzia' || io.vede_pubblicita) permesse.push('pubblicita');
+  if (io.ruolo === 'agenzia') permesse.push('accessi');
+  disegnaSchede();
+  mostra('vApp');
+  const salvata = leggi('nac_sezione', 'contatti');
+  vaiA(permesse.includes(salvata) ? salvata : 'contatti');
+  await carica();
+  canale = sb.channel('contatti-live')
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'contatti' }, (p) => {
+      const id = (p.new && p.new.id) || (p.old && p.old.id);
+      if (id) aggiornaUno(id, p.eventType === 'INSERT');
+    })
+    .subscribe();
+  timer = setInterval(carica, 60000);
+}
+
+function disegnaSchede() {
+  const html = SEZIONI.filter((s) => permesse.includes(s.k)).map((s) =>
+    `<button data-sez="${s.k}" class="${s.k === sezione ? 'on' : ''}" aria-current="${s.k === sezione ? 'page' : 'false'}">${ICO[s.ico]}<span>${s.t}</span></button>`).join('');
+  const piu = permesse.length > 1;
+  for (const nav of [$('schede'), $('schedeBasso')]) {
+    nav.innerHTML = html;
+    nav.classList.toggle('nascosto', !piu);
+  }
+  document.body.classList.toggle('con-schede', piu);
+}
+
+function vaiA(k) {
+  if (!permesse.includes(k)) k = 'contatti';
+  sezione = k;
+  scrivi('nac_sezione', k);
+  for (const s of SEZIONI) $(s.el).classList.toggle('nascosto', s.k !== k);
+  for (const b of document.querySelectorAll('.schede button, .schede-basso button')) {
+    b.classList.toggle('on', b.dataset.sez === k);
+    b.setAttribute('aria-current', b.dataset.sez === k ? 'page' : 'false');
+  }
+  if (k === 'pubblicita') caricaReport();
+  if (k === 'accessi') caricaAccessi();
+  window.scrollTo({ top: 0 });
+}
+
+/* =====================================================
+   CONTATTI
+   ===================================================== */
+async function carica() {
+  const { data, error } = await sb.from('contatti_vista').select('*').order('creato_il', { ascending: false }).limit(1000);
+  if (error) { avviso('Non riesco a leggere i contatti. Riprovo tra poco.'); return; }
+  contatti = data || [];
+  $('aggiornato').textContent = 'Aggiornato alle ' + fOra.format(new Date());
+  disegna();
+  if (aperto) disegnaScheda(false);
+}
+
+async function aggiornaUno(id, nuovo) {
+  const { data } = await sb.from('contatti_vista').select('*').eq('id', id).maybeSingle();
+  if (!data) return;
+  const i = contatti.findIndex((c) => c.id === id);
+  if (i >= 0) contatti[i] = data; else contatti.unshift(data);
+  disegna(nuovo ? id : null);
+  if (aperto === id) { disegnaScheda(false); caricaStorico(id); }
+  if (nuovo) avviso('Nuovo contatto: ' + (data.nome || 'senza nome') + (data.citta ? ' da ' + data.citta : ''));
+}
+
+function cerca(c) {
+  if (!testoCerca) return true;
+  const t = testoCerca;
+  return [c.nome, c.telefono, c.citta, c.pubblicita].some((v) => String(v || '').toLowerCase().includes(t)) ||
+    numero(c.telefono).includes(t.replace(/\D/g, '') || '§');
+}
+
+function disegna(evidenzia) {
+  const n = (k) => contatti.filter(FILTRI.find((f) => f.k === k).f).length;
+  const tiles = [
+    { k: 'dachiamare', v: n('dachiamare'), t: 'Da chiamare', forte: true },
+    { k: 'oggi', v: n('oggi'), t: 'Arrivati oggi' },
+    { k: 'visite', v: n('visite'), t: 'Visite fissate' },
+    { k: 'tutti', v: contatti.length, t: 'Contatti in tutto' },
+  ];
+  $('riass').innerHTML = tiles.map((x) =>
+    `<button class="tile${x.forte ? ' forte' : ''}${filtro === x.k ? ' on' : ''}" data-f="${x.k}"><b>${x.v}</b><span>${x.t}</span></button>`).join('');
+  $('filtri').innerHTML = FILTRI.map((f) =>
+    `<button class="chip${filtro === f.k ? ' on' : ''}" role="tab" aria-selected="${filtro === f.k}" data-f="${f.k}">${f.t}<em>${n(f.k)}</em></button>`).join('');
+
+  const fl = FILTRI.find((f) => f.k === filtro) || FILTRI[0];
+  const righe = contatti.filter((c) => fl.f(c) && cerca(c));
+  if (!righe.length) {
+    const msg = testoCerca ? 'Nessun contatto con «' + esc(testoCerca) + '».' :
+      filtro === 'dachiamare' ? 'Nessun contatto da chiamare in questo momento.' : 'Qui per ora non c\'è nessun contatto.';
+    $('lista').innerHTML = `<div class="vuoto"><b>${contatti.length ? 'Tutto a posto' : 'Ancora nessun contatto'}</b>${msg}</div>`;
+    return;
+  }
+  $('lista').innerHTML = righe.map((c) => {
+    const s = statoDi(c.stato), num = numero(c.telefono);
+    return `<article class="card${aperto === c.id ? ' sel' : ''}${evidenzia === c.id ? ' nuovo' : ''}" data-id="${esc(c.id)}" tabindex="0">
+      <div class="c1"><h3>${esc(c.nome || 'Senza nome')}</h3><span class="pill" style="--c:${s.c}">${s.t}</span></div>
+      <div class="meta">${[c.citta ? esc(c.citta) : '', esc(quando(c.inviato_il || c.creato_il))].filter(Boolean).join(' · ')}</div>
+      <div class="tags">${c.fascia_oraria ? `<span class="tag">Preferisce: ${esc(c.fascia_oraria)}</span>` : ''}${c.tentativi ? `<span class="tag">Chiamate: ${esc(c.tentativi)}</span>` : ''}${c.prova ? '<span class="tag prova">Prova</span>' : ''}</div>
+      ${c.pubblicita ? `<div class="ad">${esc(c.pubblicita)}</div>` : ''}
+      ${num ? `<div class="azioni"><a class="az chiama" href="tel:+${esc(num)}">${ICO.tel}Chiama</a><a class="az" href="https://wa.me/${esc(num)}" target="_blank" rel="noopener">${ICO.chat}WhatsApp</a></div>` : ''}
+    </article>`;
+  }).join('');
+}
+
+function apri(id) {
+  aperto = id;
+  storico = [];
+  disegnaScheda(true);
+  disegna();
+  caricaStorico(id);
+  if (window.matchMedia('(max-width: 959px)').matches) {
+    document.body.classList.add('aperta');
+    if (location.hash !== '#scheda') location.hash = 'scheda';
+  }
+}
+function chiudi() {
+  document.body.classList.remove('aperta');
+  if (location.hash === '#scheda') history.back();
+}
+window.addEventListener('hashchange', () => { if (location.hash !== '#scheda') document.body.classList.remove('aperta'); });
+
+async function caricaStorico(id) {
+  const { data } = await sb.from('storico').select('*').eq('contatto_id', id).order('quando', { ascending: false }).limit(50);
+  if (aperto !== id) return;
+  storico = data || [];
+  const el = $('dStorico');
+  if (el) el.innerHTML = righeStorico();
+}
+
+function chi(email) {
+  const e = String(email || '').toLowerCase();
+  if (io && e === io.email) return 'Tu';
+  if (e === 'sistema') return 'Automatico';
+  return persone[e] || e.split('@')[0];
+}
+function righeStorico() {
+  if (!storico.length) return '<li>Ancora niente: qui compare ogni stato e ogni nota che segnate.</li>';
+  return storico.map((s) => {
+    const cosa = [s.stato ? 'ha segnato «' + esc(statoDi(s.stato).t) + '»' : '', s.nota ? 'nota: «' + esc(s.nota) + '»' : ''].filter(Boolean).join(' · ');
+    return `<li>${esc(chi(s.chi))} ${cosa || 'ha cancellato la nota'}<small>${esc(quando(s.quando))}</small></li>`;
+  }).join('');
+}
+
+function disegnaScheda(tutta) {
+  const d = $('dettaglio');
+  const c = contatti.find((x) => x.id === aperto);
+  if (!c) {
+    d.innerHTML = '<div class="d-vuoto">Tocca un contatto per vedere la sua scheda, chiamarlo e segnare com\'è andata.</div>';
+    return;
+  }
+  const nota = $('dNota');
+  const notaInCorso = !tutta && nota && (document.activeElement === nota || nota.value !== (nota.dataset.orig || ''));
+  const testoNota = notaInCorso ? nota.value : (c.note || '');
+  const s = statoDi(c.stato), num = numero(c.telefono);
+  const piatt = piattaforma(c.piattaforma);
+  d.innerHTML = `
+    <button class="indietro" id="dChiudi">${ICO.indietro}Contatti</button>
+    <div class="d-nome">${esc(c.nome || 'Senza nome')}<span class="pill" style="--c:${s.c}">${s.t}</span>${c.prova ? '<span class="tag prova">Prova</span>' : ''}</div>
+    <div class="d-meta">Arrivato ${esc(quandoEsteso(c.inviato_il || c.creato_il))}${piatt ? ' · da ' + piatt : ''}</div>
+    ${c.pubblicita ? `<div class="ad" style="white-space:normal">Pubblicità: ${esc(c.pubblicita)}</div>` : ''}
+    ${c.telefono ? `<div class="d-tel">${esc(c.telefono)}</div>` : ''}
+    ${num ? `<div class="azioni"><a class="az chiama" href="tel:+${esc(num)}">${ICO.tel}Chiama</a><a class="az" href="https://wa.me/${esc(num)}" target="_blank" rel="noopener">${ICO.chat}WhatsApp</a><button class="az" id="dCopia">${ICO.copia}Copia numero</button></div>` : ''}
+    <div class="d-sez"><dl class="info">
+      <div><dt>Città</dt><dd>${esc(c.citta || '—')}</dd></div>
+      <div><dt>Preferisce essere chiamato</dt><dd>${esc(c.fascia_oraria || '—')}</dd></div>
+      <div><dt>Chiamate fatte</dt><dd>${esc(c.tentativi || 0)}</dd></div>
+      <div><dt>Ultima chiamata</dt><dd>${esc(c.ultima_chiamata ? quando(c.ultima_chiamata) : '—')}</dd></div>
+      ${c.email ? `<div style="grid-column:1/-1"><dt>Email</dt><dd>${esc(c.email)}</dd></div>` : ''}
+    </dl></div>
+    <div class="d-sez"><h4>Com'è andata?</h4><div class="stati">${STATI.map((x) =>
+      `<button class="stato${x.k === c.stato ? ' on' : ''}" style="--c:${x.c}" data-stato="${x.k}"><i></i>${x.t}</button>`).join('')}</div></div>
+    <div class="d-sez"><h4>Note</h4>
+      <textarea class="nota" id="dNota" placeholder="Per esempio: richiamare lunedì dopo le 17"></textarea>
+      <div class="riga-nota"><button class="secondario" id="dSalva" disabled>Salva nota</button><span class="ok nascosto" id="dOk">Nota salvata</span></div>
+    </div>
+    <div class="d-sez"><h4>Cosa è successo</h4><ol class="storico" id="dStorico">${righeStorico()}</ol></div>`;
+  const ta = $('dNota');
+  ta.value = testoNota;
+  ta.dataset.orig = c.note || '';
+  $('dSalva').disabled = ta.value === ta.dataset.orig;
+}
+
+async function cambiaStato(k) {
+  const c = contatti.find((x) => x.id === aperto);
+  if (!c || c.stato === k) return;
+  const prima = { stato: c.stato, tentativi: c.tentativi, ultima_chiamata: c.ultima_chiamata };
+  const upd = { stato: k };
+  if (k !== 'da_chiamare') upd.ultima_chiamata = new Date().toISOString();
+  if (k === 'chiamato' || k === 'non_risponde') upd.tentativi = (c.tentativi || 0) + 1;
+  Object.assign(c, upd);
+  disegnaScheda(false); disegna();
+  const { error } = await sb.from('contatti').update(upd).eq('id', c.id);
+  if (error) { Object.assign(c, prima); disegnaScheda(false); disegna(); avviso('Non salvato: controlla la connessione e riprova.'); return; }
+  avviso('Segnato: ' + statoDi(k).t);
+  caricaStorico(c.id);
+  rep.caricato = false;
+}
+
+async function salvaNota() {
+  const c = contatti.find((x) => x.id === aperto);
+  const ta = $('dNota');
+  if (!c || !ta) return;
+  const testo = ta.value.trim();
+  $('dSalva').disabled = true;
+  const { error } = await sb.from('contatti').update({ note: testo || null }).eq('id', c.id);
+  if (error) { $('dSalva').disabled = false; avviso('Nota non salvata: riprova.'); return; }
+  c.note = testo || null;
+  ta.dataset.orig = c.note || '';
+  $('dOk').classList.remove('nascosto');
+  setTimeout(() => $('dOk') && $('dOk').classList.add('nascosto'), 2500);
+  caricaStorico(c.id);
+}
+
+/* =====================================================
+   PUBBLICITÀ (report)
+   ===================================================== */
+const eur = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR', useGrouping: 'always' });
+const eurTondo = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0, useGrouping: 'always' });
+const intero = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 0, useGrouping: 'always' });
+const soldi = (v) => eur.format(Number(v) || 0);
+const conta = (v) => intero.format(Number(v) || 0);
+const perc = (a, b) => b > 0 ? (a / b * 100).toLocaleString('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%' : '—';
+const durata = (s) => { if (s == null) return '—'; const t = Math.round(Number(s)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
+const dataIt = (iso) => iso ? new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(iso + 'T00:00:00Z')) : '';
+const dataEstesa = (iso) => iso ? new Intl.DateTimeFormat('it-IT', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(iso + 'T00:00:00Z')) : '';
+const dataLunga = (iso) => iso ? new Intl.DateTimeFormat('it-IT', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(iso + 'T00:00:00Z')) : '';
+const STATI_AD = { active: 'Attiva', paused: 'In pausa', pending_review: 'In revisione', completed: 'Finita', rejected: 'Rifiutata', error: 'Errore', cancelled: 'Spenta' };
+
+const rep = { caricato: false, fasi: [], ads: [], giorni: [], stato: null, nomi: {}, contatti: [], fase: null, timer: null };
+
+async function caricaReport(forza) {
+  if (rep.caricato && !forza) { disegnaReport(); return; }
+  const [f, a, g, s, n, c] = await Promise.all([
+    sb.from('report_fasi').select('*').order('dal'),
+    sb.from('report_ads').select('*'),
+    sb.from('report_giorni').select('*').order('data'),
+    sb.from('report_stato').select('*').maybeSingle(),
+    sb.from('pubblicita').select('ad_id,nome'),
+    sb.from('contatti').select('ad_id,stato,prova,creato_il').eq('prova', false).limit(5000),
+  ]);
+  if (f.error || a.error || g.error) { $('rCorpo').innerHTML = '<div class="vuoto"><b>Non riesco a leggere i numeri</b>Controlla la connessione e riprova.</div>'; return; }
+  rep.fasi = f.data || [];
+  rep.ads = a.data || [];
+  rep.giorni = g.data || [];
+  rep.stato = s.data || null;
+  rep.nomi = {};
+  for (const x of n.data || []) rep.nomi[x.ad_id] = x.nome;
+  rep.contatti = c.data || [];
+  rep.caricato = true;
+  disegnaReport();
+  clearInterval(rep.timer);
+  rep.timer = setInterval(() => { if (sezione === 'pubblicita' && !document.hidden) caricaReport(true); }, 300000);
+}
+
+const nomeAd = (a) => rep.nomi[a.ad_id] || a.nome || 'Ad ' + a.ad_id;
+const oggiIso = () => giorno(new Date());
+
+function faseAttiva() {
+  if (rep.fase === 'tutto') return null;
+  const scelta = rep.fasi.find((f) => String(f.id) === String(rep.fase));
+  if (scelta) return scelta;
+  const o = oggiIso();
+  const inCorso = rep.fasi.filter((f) => f.dal <= o && (!f.al || f.al >= o));
+  if (inCorso.length) return inCorso[inCorso.length - 1];
+  const iniziate = rep.fasi.filter((f) => f.dal <= o);
+  return iniziate.length ? iniziate[iniziate.length - 1] : rep.fasi[0] || null;
+}
+const dentro = (d, fase) => !fase || (d >= fase.dal && (!fase.al || d <= fase.al));
+
+function riquadroAgenzia() {
+  if (!io || io.ruolo !== 'agenzia') return '';
+  const s = rep.stato || {};
+  const tent = s.ultimo_tentativo ? 'Ultimo controllo ' + quando(s.ultimo_tentativo) + '. ' : '';
+  const serveChiave = /chiave di Zernio|Zernio 40[13]/.test(s.errore || '');
+  const modulo = serveChiave ? `<form class="r-chiave" id="rChiaveForm" autocomplete="off"><label for="rChiave">Chiave API di Zernio, di sola lettura, solo per il profilo Nicola Bianco</label><div class="r-chiave-riga"><input class="campo" id="rChiave" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Incolla qui la chiave"><button class="piccolo" id="rChiaveSalva" type="submit">Salva</button></div></form>` : '';
+  return `<div class="r-avviso${s.errore ? '' : ' ok'}"><span>${s.errore ? '<b>Solo voi vedete questo:</b> ' + esc(s.errore) : 'Solo voi vedete questo riquadro. ' + esc(tent)}</span><button class="piccolo" id="rAggiorna" type="button">Aggiorna adesso</button>${modulo}</div>`;
+}
+
+function disegnaReport() {
+  const s = rep.stato || {};
+  $('rAgg').textContent = s.aggiornato_il ? 'Aggiornato ' + quando(s.aggiornato_il) : '';
+  const inChiave = $('rChiave');
+  if (!(inChiave && inChiave.value)) $('rAgenzia').innerHTML = riquadroAgenzia();
+
+  if (!rep.ads.length) {
+    const prima = rep.fasi[0];
+    const parte = prima && prima.dal > oggiIso() ? 'Le pubblicità partono ' + dataEstesa(prima.dal) + '.' : 'Le pubblicità sono appena partite: i primi numeri arrivano entro un\'ora.';
+    $('rCorpo').innerHTML = `<div class="vuoto"><b>${parte}</b>Da quel momento qui vedi quanto è stato speso, quanti contatti sono arrivati e quanto costa ognuno, ad per ad.<br>I numeri si aggiornano da soli ogni ora.</div>${glossario()}`;
+    return;
+  }
+
+  const fase = faseAttiva();
+  const fasiChip = rep.fasi.length ? `<div class="filtri r-fasi" role="tablist">${rep.fasi.map((f) =>
+    `<button class="chip${fase && fase.id === f.id ? ' on' : ''}" data-fase="${f.id}">${esc(f.nome)}</button>`).join('')}<button class="chip${!fase ? ' on' : ''}" data-fase="tutto">Tutto</button></div>` : '';
+
+  // Totali del periodo scelto, dai numeri giorno per giorno
+  const gg = rep.giorni.filter((r) => dentro(r.data, fase));
+  const speso = gg.reduce((t, r) => t + Number(r.spesa || 0), 0);
+  const nContatti = gg.reduce((t, r) => t + Number(r.contatti || 0), 0);
+  const nostri = new Set(rep.ads.map((a) => a.ad_id));
+  const visiteTot = rep.contatti.filter((c) => c.stato === 'visita_fissata' && nostri.has(c.ad_id) && dentro(giorno(new Date(c.creato_il)), fase)).length;
+  const tiles = `<div class="riass">
+    <div class="tile"><b>${soldi(speso)}</b><span>Speso${fase && fase.budget ? ' su ' + eurTondo.format(fase.budget) : ''}</span></div>
+    <div class="tile forte"><b>${conta(nContatti)}</b><span>Contatti</span></div>
+    <div class="tile"><b>${nContatti ? soldi(speso / nContatti) : '—'}</b><span>Costo per contatto</span></div>
+    <div class="tile"><b>${conta(visiteTot)}</b><span>Visite fissate</span>${visiteTot ? `<small>${soldi(speso / visiteTot)} a visita</small>` : ''}</div>
+  </div>`;
+
+  let budget = '';
+  if (fase && fase.budget) {
+    const fine = fase.al && fase.al < oggiIso() ? fase.al : oggiIso();
+    const giorniPassati = Math.max(1, Math.round((new Date(fine + 'T00:00:00Z') - new Date(fase.dal + 'T00:00:00Z')) / 864e5) + 1);
+    const quota = Math.min(100, speso / Number(fase.budget) * 100);
+    budget = `<div class="budget"><div class="budget-t"><span><b>${esc(fase.nome)}</b> · dal ${dataIt(fase.dal)}${fase.al ? ' al ' + dataIt(fase.al) : ''}${fase.nota ? ' · ' + esc(fase.nota) : ''}</span><span>${fase.dal <= oggiIso() ? 'Giorno ' + giorniPassati + ' · ' : ''}speso il ${Math.round(quota)}%</span></div><div class="binario"><i style="width:${quota.toFixed(1)}%"></i></div></div>`;
+  }
+
+  // Classifica: prima chi ha contatti, dal costo più basso; poi le altre per spesa
+  const visitePerAd = {};
+  for (const c of rep.contatti) if (c.stato === 'visita_fissata' && c.ad_id) visitePerAd[c.ad_id] = (visitePerAd[c.ad_id] || 0) + 1;
+  const ads = rep.ads.slice().sort((x, y) => {
+    const cx = x.contatti > 0, cy = y.contatti > 0;
+    if (cx !== cy) return cx ? -1 : 1;
+    if (cx) return x.spesa / x.contatti - y.spesa / y.contatti;
+    return y.spesa - x.spesa;
+  });
+  const classifica = `<h2 class="sez-t">Le ads, dalla migliore</h2><p class="sez-s">In alto quelle che portano contatti spendendo meno. Numeri dall'inizio di ogni ad: tocca un'ad per vedere tutto.</p>
+    <ol class="classifica">${ads.map((a, i) => `<li><a href="#ad-${esc(a.ad_id)}" data-vai="${esc(a.ad_id)}">
+      <span class="pos${i === 0 && a.contatti > 0 ? ' p1' : ''}">${i + 1}</span>
+      <span class="cl-nome">${esc(nomeAd(a))}<small>${soldi(a.spesa)} spesi · ${conta(a.contatti)} ${a.contatti === 1 ? 'contatto' : 'contatti'}${visitePerAd[a.ad_id] ? ' · ' + conta(visitePerAd[a.ad_id]) + (visitePerAd[a.ad_id] === 1 ? ' visita' : ' visite') : ''}</small></span>
+      <span class="cl-cpc"><b>${a.contatti ? soldi(a.spesa / a.contatti) : '—'}</b><small>${a.contatti ? 'a contatto' : 'nessun contatto'}</small></span>
+    </a></li>`).join('')}</ol>`;
+
+  const schede = `<div class="r-ads">${ads.map((a, i) => schedaAd(a, i, visitePerAd[a.ad_id] || 0)).join('')}</div>`;
+
+  // Giorno per giorno
+  const perGiorno = {};
+  for (const r of gg) {
+    const x = perGiorno[r.data] || (perGiorno[r.data] = { spesa: 0, contatti: 0 });
+    x.spesa += Number(r.spesa || 0); x.contatti += Number(r.contatti || 0);
+  }
+  const giorniOrd = Object.keys(perGiorno).sort().reverse();
+  const tabGiorni = giorniOrd.length ? `<h2 class="sez-t">Giorno per giorno</h2>
+    <div class="giorni"><table><thead><tr><th>Giorno</th><th>Speso</th><th>Contatti</th><th>Costo per contatto</th></tr></thead><tbody>
+    ${giorniOrd.map((d) => { const x = perGiorno[d]; return `<tr><td>${esc(dataLunga(d))}</td><td>${soldi(x.spesa)}</td><td>${conta(x.contatti)}</td><td>${x.contatti ? soldi(x.spesa / x.contatti) : '—'}</td></tr>`; }).join('')}
+    </tbody></table></div>
+    <p class="nota-r">Per Meta ogni giorno va dalle 9 alle 9 di mattina, ora italiana: l'account pubblicitario usa l'ora di Los Angeles.</p>` : '';
+
+  $('rCorpo').innerHTML = fasiChip + tiles + budget + classifica + schede + tabGiorni + glossario();
+}
+
+function metrica(t, v, forte) { return `<div${forte ? ' class="forte"' : ''}><dt>${t}</dt><dd>${v}</dd></div>`; }
+
+function schedaAd(a, i, visite) {
+  const img = a.anteprima || a.anteprima_meta;
+  const stato = STATI_AD[String(a.stato || '').toLowerCase()] || '';
+  const met = [
+    metrica('Speso', soldi(a.spesa)),
+    metrica('Contatti', conta(a.contatti), true),
+    metrica('Costo per contatto', a.contatti ? soldi(a.spesa / a.contatti) : '—', true),
+    metrica('Visite fissate', conta(visite)),
+    metrica('Persone raggiunte', conta(a.copertura)),
+    metrica('Impression', conta(a.impression)),
+    metrica('CPM', a.impression ? soldi(a.spesa / a.impression * 1000) : '—'),
+    metrica('CTR (clic sul link)', perc(a.clic_link, a.impression)),
+    metrica('Hook rate', perc(a.video_3s, a.impression)),
+    metrica('Hold rate', perc(a.thruplay, a.video_3s)),
+    metrica('Tempo medio di visione', durata(a.tempo_medio)),
+    metrica('Costo per clic', a.clic_link ? soldi(a.spesa / a.clic_link) : '—'),
+  ].join('');
+  return `<article class="r-card" id="ad-${esc(a.ad_id)}">
+    <div class="r-testa"><div class="r-mini" ${img ? `style="background-image:url('${esc(img)}')"` : ''}>${img ? '' : ICO.play}</div><div><h3><span class="pos${i === 0 && a.contatti > 0 ? ' p1' : ''}">${i + 1}</span>${esc(nomeAd(a))}</h3><p>${[stato, a.aggiornato_il ? 'numeri aggiornati ' + quando(a.aggiornato_il) : ''].filter(Boolean).join(' · ')}</p>${a.link ? `<a class="r-guarda" href="${esc(a.link)}" target="_blank" rel="noopener">Guarda l'ad</a>` : ''}</div></div>
+    <div class="r-corpo">
+      <div class="r-lato"><div class="r-img" ${img ? `style="background-image:url('${esc(img)}')"` : ''}>${img ? '' : ICO.play}</div></div>
+      <dl class="r-met">${met}</dl>
+    </div>
+    ${curva(a)}
+  </article>`;
+}
+
+// Meta dà la curva di visione in 22 punti: i secondi da 0 a 14, poi 15-20, 20-25, 25-30, 30-40, 40-50, 50-60 e oltre 60
+const ETICHETTE_CURVA = ['0:00', '0:01', '0:02', '0:03', '0:04', '0:05', '0:06', '0:07', '0:08', '0:09', '0:10', '0:11', '0:12', '0:13', '0:14', '0:15', '0:20', '0:25', '0:30', '0:40', '0:50', '1:00+'];
+function curva(a) {
+  const v = Array.isArray(a.curva) ? a.curva.map(Number) : null;
+  if (!v || v.length < 2 || !v.some((x) => x > 0)) return '';
+  const W = 640, H = 190, L = 40, R = 10, T = 10, B = 28;
+  const x = (i) => L + (W - L - R) * i / (v.length - 1);
+  const y = (p) => T + (H - T - B) * (1 - Math.max(0, Math.min(100, p)) / 100);
+  const punti = v.map((p, i) => `${x(i).toFixed(1)},${y(p).toFixed(1)}`).join(' ');
+  const righe = [0, 25, 50, 75, 100].map((p) => `<line x1="${L}" x2="${W - R}" y1="${y(p)}" y2="${y(p)}" stroke="#143A6B" stroke-width="1"/><text x="${L - 6}" y="${y(p) + 4}" text-anchor="end" font-size="11" fill="#8FA6C6">${p}%</text>`).join('');
+  const tacche = [0, 5, 10, 15, 18, 21].filter((i) => i < v.length).map((i) => `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#8FA6C6">${ETICHETTE_CURVA[i]}</text>`).join('');
+  return `<div class="r-curva"><h4>Tempo di visione: quante persone su 100 stanno ancora guardando</h4>
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Tempo di visione di ${esc(nomeAd(a))}">${righe}
+      <polygon points="${x(0)},${y(0)} ${punti} ${x(v.length - 1)},${y(0)}" fill="rgba(79,163,247,.16)"/>
+      <polyline points="${punti}" fill="none" stroke="#4FA3F7" stroke-width="2.2" stroke-linejoin="round"/>${tacche}</svg>
+    <details><summary>Vedi i numeri del grafico</summary><table>${v.map((p, i) => `<tr><td>${ETICHETTE_CURVA[i] || ''}</td><td>${p}%</td></tr>`).join('')}</table></details></div>`;
+}
+
+function glossario() {
+  return `<details class="glossario"><summary>Cosa vogliono dire questi numeri</summary><dl>
+    <div><dt>Contatti</dt><dd>Le persone che hanno lasciato nome e numero nel modulo dell'ad. Sono le stesse che trovate nella pagina Contatti.</dd></div>
+    <div><dt>Costo per contatto</dt><dd>Quanto è stato speso, diviso il numero di contatti. Più è basso, meglio è.</dd></div>
+    <div><dt>Visite fissate</dt><dd>I contatti segnati «Visita fissata» nella pagina Contatti. Per questo è importante segnare com'è andata ogni chiamata.</dd></div>
+    <div><dt>Persone raggiunte e impression</dt><dd>Quante persone diverse hanno visto l'ad, e quante volte è stata mostrata in tutto.</dd></div>
+    <div><dt>CPM</dt><dd>Quanto costa mostrare l'ad 1.000 volte.</dd></div>
+    <div><dt>CTR (clic sul link)</dt><dd>Su 100 volte che l'ad è stata mostrata, quante volte qualcuno ha toccato il tasto per aprire il modulo.</dd></div>
+    <div><dt>Hook rate</dt><dd>Su 100 volte che il video è stato mostrato, quante volte qualcuno l'ha guardato per almeno 3 secondi. Dice se l'inizio del video ferma le persone.</dd></div>
+    <div><dt>Hold rate</dt><dd>Di quelli che hanno guardato 3 secondi, quanti sono arrivati a 15 secondi o alla fine. Dice se il video tiene le persone.</dd></div>
+    <div><dt>Tempo di visione</dt><dd>Il grafico mostra, secondo per secondo, quante persone su 100 stanno ancora guardando.</dd></div>
+  </dl></details>`;
+}
+
+async function chiamaFunzione(nome, corpo) {
+  const { data } = await sb.auth.getSession();
+  const token = data && data.session ? data.session.access_token : '';
+  try {
+    const r = await fetch(URL_DB + '/functions/v1/' + nome, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', apikey: CHIAVE, authorization: 'Bearer ' + token },
+      body: JSON.stringify(corpo || {}),
+    });
+    return await r.json().catch(() => ({ ok: false, errore: 'Risposta non valida.' }));
+  } catch (e) {
+    return { ok: false, errore: 'Connessione non riuscita. Riprova.' };
+  }
+}
+
+async function salvaChiave() {
+  const inp = $('rChiave'), b = $('rChiaveSalva');
+  if (!inp || !b) return;
+  const chiave = (inp.value || '').trim();
+  if (!chiave) { inp.focus(); return; }
+  b.disabled = true; b.textContent = 'Provo…';
+  const j = await chiamaFunzione('gestisci-accessi', { azione: 'chiave_zernio', chiave });
+  b.disabled = false; b.textContent = 'Salva';
+  if (!j.ok) { avviso(j.errore || 'Chiave non salvata'); return; }
+  inp.value = '';
+  avviso(j.prova === 200 ? 'Chiave salvata: Zernio risponde' : 'Chiave salvata');
+  await chiamaFunzione('aggiorna-report', {});
+  caricaReport(true);
+}
+document.addEventListener('submit', (e) => {
+  if (e.target && e.target.id === 'rChiaveForm') { e.preventDefault(); salvaChiave(); }
+});
+
+async function aggiornaAdesso(b) {
+  b.disabled = true; b.textContent = 'Aggiorno…';
+  const j = await chiamaFunzione('aggiorna-report', {});
+  b.disabled = false; b.textContent = 'Aggiorna adesso';
+  avviso(j.ok ? (j.nota === 'nessuna campagna collegata' ? 'Ancora nessuna campagna collegata' : 'Numeri aggiornati') : 'Non aggiornato: ' + (j.errore || 'errore'));
+  caricaReport(true);
+}
+
+/* =====================================================
+   ACCESSI (solo MS Copyworks)
+   ===================================================== */
+let elencoAccessi = [];
+
+async function caricaAccessi() {
+  const j = await chiamaFunzione('gestisci-accessi', { azione: 'elenco' });
+  if (!j.ok) { $('persone').innerHTML = `<div class="vuoto"><b>Non riesco a leggere gli accessi</b>${esc(j.errore || '')}</div>`; return; }
+  elencoAccessi = j.persone || [];
+  disegnaAccessi();
+}
+
+function disegnaAccessi() {
+  if (!elencoAccessi.length) { $('persone').innerHTML = '<div class="vuoto"><b>Nessuno</b>Aggiungi la prima persona.</div>'; return; }
+  $('persone').innerHTML = elencoAccessi.map((p) => {
+    const sonoIo = io && p.email.toLowerCase() === io.email;
+    const ultimo = p.ultimo_accesso ? 'Ultimo accesso ' + quando(p.ultimo_accesso) : (p.ha_account ? 'Non è ancora entrato' : 'Senza password: crea una nuova password');
+    return `<div class="persona">
+      <h3>${esc(p.nome)}${sonoIo ? ' (tu)' : ''}<span class="ruolo${p.ruolo === 'agenzia' ? '' : ' st'}">${p.ruolo === 'agenzia' ? 'MS Copyworks' : 'Studio'}</span></h3>
+      <p>${esc(p.email)}</p><p>${esc(ultimo)}</p>
+      <div class="riga">
+        ${p.ruolo === 'agenzia' ? '' : `<label class="interr"><input type="checkbox" data-pub="${esc(p.email)}" ${p.vede_pubblicita ? 'checked' : ''}>Vede le pubblicità</label>`}
+      </div>
+      <div class="riga">
+        <button class="piccolo" data-nuovapw="${esc(p.email)}">${ICO.chiave}Nuova password</button>
+        ${sonoIo ? '' : `<button class="piccolo rosso" data-togli="${esc(p.email)}">Togli l'accesso</button>`}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function mostraCredenziali(titolo, j) {
+  const testo = `Ciao ${j.nome}, ecco il tuo accesso alla pagina dei contatti dello studio.\nLink: ${URL_SITO}\nEmail: ${j.email}\nPassword: ${j.password}\nDal telefono puoi aggiungerla alla schermata Home e aprirla come un'app.`;
+  apriModale(`
+    <h2>${esc(titolo)}</h2>
+    <p>Manda questi dati a ${esc(j.nome)}.</p>
+    <dl class="credenziali">
+      <div><dt>Link</dt><dd>${esc(URL_SITO)}</dd></div>
+      <div><dt>Email</dt><dd>${esc(j.email)}</dd></div>
+      <div><dt>Password</dt><dd class="pwd">${esc(j.password)}</dd></div>
+    </dl>
+    <p class="attenzione">La password si vede solo adesso. Se si perde, ne crei una nuova da qui.</p>
+    <div class="bottoni">
+      <button class="primario" id="kMsg" style="margin-top:0">Copia il messaggio</button>
+      <button class="secondario" id="kPw">Copia solo la password</button>
+    </div>
+    <button class="link" id="kFatto">Fatto</button>`, (m) => {
+    m.querySelector('#kMsg').onclick = () => copia(testo, 'Messaggio copiato: incollalo su WhatsApp');
+    m.querySelector('#kPw').onclick = () => copia(j.password, 'Password copiata');
+    m.querySelector('#kFatto').onclick = () => { chiudiModale(); caricaAccessi(); };
+  });
+}
+
+function aggiornaRuoloForm() {
+  const ag = document.querySelector('input[name="nRuolo"]:checked').value === 'agenzia';
+  $('nPubBox').classList.toggle('nascosto', ag);
+}
+for (const r of document.querySelectorAll('input[name="nRuolo"]')) r.addEventListener('change', aggiornaRuoloForm);
+
+$('fNuovo').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const nome = $('nNome').value.trim(), email = $('nEmail').value.trim().toLowerCase();
+  const ruolo = document.querySelector('input[name="nRuolo"]:checked').value;
+  $('nErr').textContent = '';
+  if (!nome) { $('nErr').textContent = 'Scrivi il nome.'; return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $('nErr').textContent = 'Scrivi un\'email valida.'; return; }
+  $('nBtn').disabled = true; $('nBtn').textContent = 'Creo l\'accesso…';
+  const j = await chiamaFunzione('gestisci-accessi', { azione: 'aggiungi', nome, email, ruolo, vede_pubblicita: $('nPub').checked });
+  $('nBtn').disabled = false; $('nBtn').textContent = 'Crea l\'accesso';
+  if (!j.ok) { $('nErr').textContent = j.errore || 'Non è stato possibile creare l\'accesso.'; return; }
+  $('fNuovo').reset(); aggiornaRuoloForm();
+  persone[email] = nome;
+  mostraCredenziali('Accesso pronto per ' + nome, j);
+});
+
+async function nuovaPassword(email) {
+  const p = elencoAccessi.find((x) => x.email === email);
+  apriModale(`<h2>Nuova password per ${esc(p ? p.nome : email)}?</h2><p>Quella di adesso smette di funzionare. Ti mostro la nuova da mandarle.</p>
+    <div class="bottoni"><button class="secondario" id="qNo">Annulla</button><button class="primario" id="qSi" style="margin-top:0">Crea la password</button></div>`, (m) => {
+    m.querySelector('#qNo').onclick = chiudiModale;
+    m.querySelector('#qSi').onclick = async (ev) => {
+      ev.target.disabled = true;
+      const j = await chiamaFunzione('gestisci-accessi', { azione: 'nuova_password', email });
+      if (!j.ok) { chiudiModale(); avviso(j.errore || 'Non riuscito'); return; }
+      mostraCredenziali('Nuova password per ' + j.nome, j);
+    };
+  });
+}
+
+function togli(email) {
+  const p = elencoAccessi.find((x) => x.email === email);
+  apriModale(`<h2>Togliere l'accesso a ${esc(p ? p.nome : email)}?</h2><p>Non potrà più entrare e smette subito di vedere i contatti. Puoi ridarglielo quando vuoi.</p>
+    <div class="bottoni"><button class="secondario" id="qNo">Annulla</button><button class="primario" id="qSi" style="margin-top:0;background:#FF8A7A">Togli l'accesso</button></div>`, (m) => {
+    m.querySelector('#qNo').onclick = chiudiModale;
+    m.querySelector('#qSi').onclick = async (ev) => {
+      ev.target.disabled = true;
+      const j = await chiamaFunzione('gestisci-accessi', { azione: 'togli', email });
+      chiudiModale();
+      avviso(j.ok ? 'Accesso tolto' : (j.errore || 'Non riuscito'));
+      caricaAccessi();
+    };
+  });
+}
+
+async function cambiaPubblicita(email, valore, box) {
+  box.disabled = true;
+  const j = await chiamaFunzione('gestisci-accessi', { azione: 'modifica', email, vede_pubblicita: valore });
+  box.disabled = false;
+  if (!j.ok) { box.checked = !valore; avviso(j.errore || 'Non salvato'); return; }
+  const p = elencoAccessi.find((x) => x.email === email);
+  if (p) p.vede_pubblicita = valore;
+  avviso(valore ? 'Ora vede anche le pubblicità' : 'Ora vede solo i contatti');
+}
+
+/* ---------- Eventi ---------- */
+document.addEventListener('click', (e) => {
+  const sz = e.target.closest('[data-sez]');
+  if (sz) { vaiA(sz.dataset.sez); return; }
+  const f = e.target.closest('[data-f]');
+  if (f) { filtro = f.dataset.f; scrivi('nac_filtro', filtro); disegna(); return; }
+  const fa = e.target.closest('[data-fase]');
+  if (fa) { rep.fase = fa.dataset.fase; disegnaReport(); return; }
+  const va = e.target.closest('[data-vai]');
+  if (va) { e.preventDefault(); const el = $('ad-' + va.dataset.vai); if (el) el.scrollIntoView({ behavior: 'smooth' }); return; }
+  if (e.target.closest('#rAggiorna')) { aggiornaAdesso(e.target.closest('#rAggiorna')); return; }
+  const np = e.target.closest('[data-nuovapw]');
+  if (np) { nuovaPassword(np.dataset.nuovapw); return; }
+  const tg = e.target.closest('[data-togli]');
+  if (tg) { togli(tg.dataset.togli); return; }
+  if (e.target.closest('.azioni a')) return;
+  const st = e.target.closest('[data-stato]');
+  if (st) { cambiaStato(st.dataset.stato); return; }
+  if (e.target.closest('#dChiudi')) { chiudi(); return; }
+  if (e.target.closest('#dSalva')) { salvaNota(); return; }
+  if (e.target.closest('#dCopia')) {
+    const c = contatti.find((x) => x.id === aperto);
+    if (c) copia(c.telefono || '', 'Numero copiato');
+    return;
+  }
+  const card = e.target.closest('.card');
+  if (card) apri(card.dataset.id);
+});
+document.addEventListener('change', (e) => {
+  const pb = e.target.closest('[data-pub]');
+  if (pb) cambiaPubblicita(pb.dataset.pub, pb.checked, pb);
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('card')) apri(e.target.dataset.id);
+  if (e.key === 'Escape') {
+    if (!$('velo').classList.contains('nascosto')) chiudiModale();
+    else if (document.body.classList.contains('aperta')) chiudi();
+  }
+});
+document.addEventListener('input', (e) => {
+  if (e.target.id === 'cerca') { testoCerca = e.target.value.trim().toLowerCase(); disegna(); }
+  if (e.target.id === 'dNota') $('dSalva').disabled = e.target.value === (e.target.dataset.orig || '');
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden || !avviato || !io) return;
+  carica();
+  if (sezione === 'pubblicita') caricaReport(true);
+});
+
+/* ---------- Partenza ---------- */
+if (!window.supabase || !window.supabase.createClient) {
+  $('vCarica').textContent = 'Non riesco a caricare la pagina. Controlla la connessione e ricarica.';
+} else {
+  sb = window.supabase.createClient(URL_DB, CHIAVE, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false } });
+  sb.auth.onAuthStateChange((evento, session) => {
+    if (session) setTimeout(() => avvia(session), 0);
+    else { avviato = false; mostra('vAccesso'); }
+  });
+}
+}
+</script>
+</body>
+</html>
