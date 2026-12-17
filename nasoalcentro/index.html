@@ -312,7 +312,7 @@ button.tile:hover{border-color:var(--acc2)}
     <div class="titolo">
       <div>
         <h1>Come vanno le pubblicità</h1>
-        <p>Numeri di Meta, si aggiornano da soli ogni ora</p>
+        <p>Contatti appena arrivano, numeri di Meta ogni ora</p>
       </div>
       <div class="aggiornato" id="rAgg"></div>
     </div>
@@ -644,6 +644,7 @@ async function avvia(session) {
     .on('postgres_changes', { event: '*', schema: 'public', table: 'contatti' }, (p) => {
       const id = (p.new && p.new.id) || (p.old && p.old.id);
       if (id) aggiornaUno(id, p.eventType === 'INSERT');
+      if (sezione === 'pubblicita' && rep.caricato) caricaReport(true);
     })
     .subscribe();
   timer = setInterval(carica, 60000);
@@ -669,7 +670,7 @@ function vaiA(k) {
     b.classList.toggle('on', b.dataset.sez === k);
     b.setAttribute('aria-current', b.dataset.sez === k ? 'page' : 'false');
   }
-  if (k === 'pubblicita') caricaReport();
+  if (k === 'pubblicita') { const giaLetto = rep.caricato; caricaReport(); if (giaLetto) caricaReport(true); }
   if (k === 'accessi') caricaAccessi();
   window.scrollTo({ top: 0 });
 }
@@ -888,6 +889,14 @@ async function caricaReport(forza) {
 
 const nomeAd = (a) => rep.nomi[a.ad_id] || a.nome || 'Ad ' + a.ad_id;
 const oggiIso = () => giorno(new Date());
+// Giorno dell'account pubblicitario (ora di Los Angeles), lo stesso dei numeri di Meta
+const fGiornoMeta = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' });
+const giornoMeta = (iso) => fGiornoMeta.format(new Date(iso));
+// I contatti arrivati nella pagina dalle ads del report: si contano appena arrivano, senza aspettare Meta
+function contattiArrivati() {
+  const nostri = new Set(rep.ads.map((a) => a.ad_id));
+  return rep.contatti.filter((c) => c.ad_id && nostri.has(c.ad_id) && !c.prova).map((c) => ({ ...c, g: giornoMeta(c.creato_il) }));
+}
 
 function faseAttiva() {
   if (rep.fase === 'tutto') return null;
@@ -906,8 +915,11 @@ function riquadroAgenzia() {
   const s = rep.stato || {};
   const tent = s.ultimo_tentativo ? 'Ultimo controllo ' + quando(s.ultimo_tentativo) + '. ' : '';
   const serveChiave = /chiave di Zernio|Zernio 40[13]/.test(s.errore || '');
+  const contaMeta = rep.ads.reduce((t, a) => t + Number(a.contatti || 0), 0);
+  const contaPagina = contattiArrivati().length;
+  const controllo = contaMeta > contaPagina ? `<b>Da controllare:</b> Meta conta ${contaMeta} ${contaMeta === 1 ? 'contatto' : 'contatti'}, nella pagina ne sono arrivati ${contaPagina}. Guardate il collegamento del modulo su Zernio. ` : '';
   const modulo = serveChiave ? `<form class="r-chiave" id="rChiaveForm" autocomplete="off"><label for="rChiave">Chiave API di Zernio, di sola lettura, solo per il profilo Nicola Bianco</label><div class="r-chiave-riga"><input class="campo" id="rChiave" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Incolla qui la chiave"><button class="piccolo" id="rChiaveSalva" type="submit">Salva</button></div></form>` : '';
-  return `<div class="r-avviso${s.errore ? '' : ' ok'}"><span>${s.errore ? '<b>Solo voi vedete questo:</b> ' + esc(s.errore) : 'Solo voi vedete questo riquadro. ' + esc(tent)}</span><button class="piccolo" id="rAggiorna" type="button">Aggiorna adesso</button>${modulo}</div>`;
+  return `<div class="r-avviso${s.errore || controllo ? '' : ' ok'}"><span>${s.errore ? '<b>Solo voi vedete questo:</b> ' + esc(s.errore) + ' ' + controllo : 'Solo voi vedete questo riquadro. ' + controllo + esc(tent)}</span><button class="piccolo" id="rAggiorna" type="button">Aggiorna adesso</button>${modulo}</div>`;
 }
 
 function disegnaReport() {
@@ -930,9 +942,11 @@ function disegnaReport() {
   // Totali del periodo scelto, dai numeri giorno per giorno
   const gg = rep.giorni.filter((r) => dentro(r.data, fase));
   const speso = gg.reduce((t, r) => t + Number(r.spesa || 0), 0);
-  const nContatti = gg.reduce((t, r) => t + Number(r.contatti || 0), 0);
-  const nostri = new Set(rep.ads.map((a) => a.ad_id));
-  const visiteTot = rep.contatti.filter((c) => c.stato === 'visita_fissata' && nostri.has(c.ad_id) && dentro(giorno(new Date(c.creato_il)), fase)).length;
+  // I contatti si contano da quelli arrivati nella pagina: Meta li conta con ore di ritardo
+  const arrivati = contattiArrivati();
+  const nelPeriodo = arrivati.filter((c) => dentro(c.g, fase));
+  const nContatti = nelPeriodo.length;
+  const visiteTot = nelPeriodo.filter((c) => c.stato === 'visita_fissata').length;
   const tiles = `<div class="riass">
     <div class="tile"><b>${soldi(speso)}</b><span>Speso${fase && fase.budget ? ' su ' + eurTondo.format(fase.budget) : ''}</span></div>
     <div class="tile forte"><b>${conta(nContatti)}</b><span>Contatti</span></div>
@@ -949,9 +963,12 @@ function disegnaReport() {
   }
 
   // Classifica: prima chi ha contatti, dal costo più basso; poi le altre per spesa
-  const visitePerAd = {};
-  for (const c of rep.contatti) if (c.stato === 'visita_fissata' && c.ad_id) visitePerAd[c.ad_id] = (visitePerAd[c.ad_id] || 0) + 1;
-  const ads = rep.ads.slice().sort((x, y) => {
+  const visitePerAd = {}, contattiPerAd = {};
+  for (const c of arrivati) {
+    contattiPerAd[c.ad_id] = (contattiPerAd[c.ad_id] || 0) + 1;
+    if (c.stato === 'visita_fissata') visitePerAd[c.ad_id] = (visitePerAd[c.ad_id] || 0) + 1;
+  }
+  const ads = rep.ads.map((a) => ({ ...a, contatti_meta: Number(a.contatti || 0), contatti: contattiPerAd[a.ad_id] || 0 })).sort((x, y) => {
     const cx = x.contatti > 0, cy = y.contatti > 0;
     if (cx !== cy) return cx ? -1 : 1;
     if (cx) return x.spesa / x.contatti - y.spesa / y.contatti;
@@ -970,7 +987,11 @@ function disegnaReport() {
   const perGiorno = {};
   for (const r of gg) {
     const x = perGiorno[r.data] || (perGiorno[r.data] = { spesa: 0, contatti: 0 });
-    x.spesa += Number(r.spesa || 0); x.contatti += Number(r.contatti || 0);
+    x.spesa += Number(r.spesa || 0);
+  }
+  for (const c of nelPeriodo) {
+    const x = perGiorno[c.g] || (perGiorno[c.g] = { spesa: 0, contatti: 0 });
+    x.contatti += 1;
   }
   const giorniOrd = Object.keys(perGiorno).sort().reverse();
   const tabGiorni = giorniOrd.length ? `<h2 class="sez-t">Giorno per giorno</h2>
@@ -1031,7 +1052,7 @@ function curva(a) {
 
 function glossario() {
   return `<details class="glossario"><summary>Cosa vogliono dire questi numeri</summary><dl>
-    <div><dt>Contatti</dt><dd>Le persone che hanno lasciato nome e numero nel modulo dell'ad. Sono le stesse che trovate nella pagina Contatti.</dd></div>
+    <div><dt>Contatti</dt><dd>Le persone che hanno lasciato nome e numero nel modulo dell'ad. Sono le stesse che trovate nella pagina Contatti e si contano appena arrivano.</dd></div>
     <div><dt>Costo per contatto</dt><dd>Quanto è stato speso, diviso il numero di contatti. Più è basso, meglio è.</dd></div>
     <div><dt>Visite fissate</dt><dd>I contatti segnati «Visita fissata» nella pagina Contatti. Per questo è importante segnare com'è andata ogni chiamata.</dd></div>
     <div><dt>Persone raggiunte e impression</dt><dd>Quante persone diverse hanno visto l'ad, e quante volte è stata mostrata in tutto.</dd></div>
